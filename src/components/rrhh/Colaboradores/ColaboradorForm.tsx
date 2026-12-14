@@ -479,7 +479,7 @@ const ColaboradorForm: React.FC<ColaboradorFormProps> = ({
                 </div>
                 {form.usuario_app_id && (
                   <p
-                    className="inline-flex items-center gap-1.5 text-xs text-[#1E88E5] bg-primary-light/50 rounded-xl px-2.5 py-1.5"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#203C73] bg-primary-light/50 rounded-xl px-2.5 py-1.5"
                     role="status"
                   >
                     <Link2 size={13} strokeWidth={1.75} />
@@ -761,7 +761,7 @@ const ColaboradorForm: React.FC<ColaboradorFormProps> = ({
                             <td className={GT_TABLA_TD}>
                               <button
                                 type="button"
-                                className="inline-flex items-center justify-center p-1.5 rounded-lg text-stone-400 hover:text-red-600 hover:bg-red-50 border-0 bg-transparent transition-colors"
+                                className="inline-flex items-center justify-center p-1.5 rounded-lg text-stone-400 hover:text-[#EE2A24] hover:bg-[#EE2A24]/10 border-0 bg-transparent transition-colors"
                                 onClick={() =>
                                   setFormaciones((prev) => prev.filter((x) => x.key !== f.key))
                                 }

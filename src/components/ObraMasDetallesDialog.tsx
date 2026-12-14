@@ -124,7 +124,7 @@ const ObraMasDetallesDialog: React.FC<ObraMasDetallesDialogProps> = ({ open, onC
                 </span>
               )}
               {sigedes.length > 0 && (
-                <span className="text-xs text-[#42A5F5] font-mono">
+                <span className="text-xs text-[#203C73] font-mono">
                   SIGEDE: {sigedes.join(' · ')}
                 </span>
               )}
@@ -151,7 +151,7 @@ const ObraMasDetallesDialog: React.FC<ObraMasDetallesDialogProps> = ({ open, onC
                   Contrato
                 </h4>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-sky-50/60 rounded-lg border border-sky-100">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 bg-primary-light/60 rounded-lg border border-primary-soft">
                 <CampoDetalle label="Número de contrato" value={numeroContrato} />
                 <CampoDetalle
                   label="Lote"
@@ -213,12 +213,12 @@ const ObraMasDetallesDialog: React.FC<ObraMasDetallesDialogProps> = ({ open, onC
 
           {loading && (
             <div className="flex justify-center py-6">
-              <div className="animate-spin rounded-full h-8 w-8 border-2 border-[#42A5F5] border-t-transparent" />
+              <div className="animate-spin rounded-full h-8 w-8 border-2 border-[#203C73] border-t-transparent" />
             </div>
           )}
 
           {error && (
-            <div className="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700">
+            <div className="p-3 bg-[#EE2A24]/10 border border-[#EE2A24]/20 rounded-lg text-sm text-[#EE2A24]">
               {error}
             </div>
           )}
@@ -319,7 +319,7 @@ const ObraMasDetallesDialog: React.FC<ObraMasDetallesDialogProps> = ({ open, onC
                             <span className="text-xs text-gray-500 uppercase font-semibold">
                               ID trámite
                             </span>
-                            <span className="font-mono text-sm text-[#42A5F5] font-semibold">
+                            <span className="font-mono text-sm text-[#203C73] font-semibold">
                               {t.id}
                             </span>
                             {tipoLabel && (

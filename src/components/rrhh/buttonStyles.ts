@@ -4,15 +4,15 @@
  */
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 select-none font-medium tracking-tight outline-none transition-all duration-200 disabled:opacity-45 disabled:pointer-events-none focus-visible:ring-2 focus-visible:ring-blue-400/30 focus-visible:ring-offset-1';
+  'inline-flex items-center justify-center gap-2 select-none font-medium tracking-tight outline-none transition-all duration-200 disabled:opacity-45 disabled:pointer-events-none focus-visible:ring-2 focus-visible:ring-[#203C73]/30 focus-visible:ring-offset-1';
 
 /** Principal — azul sólido, texto blanco, sin borde, sombra azul muy ligera */
 export const BTN_PRIMARY = [
   BASE,
-  'h-10 px-5 rounded-lg border-0 bg-blue-600 text-white text-sm',
-  'shadow-[0_1px_2px_rgba(37,99,235,0.18),0_4px_12px_-2px_rgba(37,99,235,0.22)]',
-  'hover:bg-blue-700 hover:shadow-[0_2px_8px_-1px_rgba(37,99,235,0.28)]',
-  'active:bg-blue-800',
+  'h-10 px-5 rounded-lg border-0 bg-[#203C73] text-white text-sm',
+  'shadow-[0_1px_2px_rgba(32,60,115,0.18),0_4px_12px_-2px_rgba(32,60,115,0.22)]',
+  'hover:bg-[#182F5C] hover:shadow-[0_2px_8px_-1px_rgba(32,60,115,0.28)]',
+  'active:bg-[#152848]',
 ].join(' ');
 
 /** Secundario — blanco o slate-50, borde muy sutil, sombra suave */
@@ -52,9 +52,9 @@ export const BTN_ICON = [
 
 export const BTN_ICON_ACCENT = [
   BASE,
-  'h-8 w-8 rounded-lg border-0 bg-slate-50 text-blue-600 shadow-sm',
-  'hover:bg-blue-50 hover:text-blue-700',
-  'active:bg-blue-100/80',
+  'h-8 w-8 rounded-lg border-0 bg-slate-50 text-[#203C73] shadow-sm',
+  'hover:bg-primary-light hover:text-[#203C73]',
+  'active:bg-primary-light',
 ].join(' ');
 
 /** Nav compacta (calendario) — mismo lenguaje secundario */
@@ -71,5 +71,5 @@ export const BTN_FILTER = [
   'w-full justify-start gap-2.5 px-2.5 py-2 rounded-lg border-0 text-sm',
 ].join(' ');
 
-export const BTN_FILTER_ACTIVE = 'bg-blue-50 text-blue-700';
+export const BTN_FILTER_ACTIVE = 'bg-primary-light text-[#203C73]';
 export const BTN_FILTER_IDLE = 'bg-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900';

@@ -207,7 +207,7 @@ const TechadoMatrizEditor: React.FC<TechadoMatrizEditorProps> = ({
   if (error || !matriz || !contrato) {
     return (
       <div className="p-6">
-        <p className="text-red-600">{error || 'Registro no encontrado'}</p>
+        <p className="text-[#EE2A24]">{error || 'Registro no encontrado'}</p>
         <button type="button" onClick={onVolver} className={`${BTN_SECONDARY} mt-4`}>Volver</button>
       </div>
     );
@@ -311,7 +311,7 @@ const TechadoMatrizEditor: React.FC<TechadoMatrizEditorProps> = ({
         )}
 
         {message && (
-          <div className={`${SEPRI_INSET} px-4 py-2 text-sm ${message.includes('Error') ? 'text-red-700' : 'text-green-700'}`}>
+          <div className={`${SEPRI_INSET} px-4 py-2 text-sm ${message.includes('Error') ? 'text-[#EE2A24]' : 'text-green-700'}`}>
             {message}
           </div>
         )}

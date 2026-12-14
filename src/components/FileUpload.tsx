@@ -578,7 +578,7 @@ const FileUpload: React.FC<FileUploadProps> = ({ onUploadComplete, onError, solo
             <div className="min-w-0">
               <h2
                 id="carga-editar-obra-titulo"
-                className="text-base sm:text-lg font-semibold text-stone-800 tracking-tight"
+                className="text-base sm:text-lg font-semibold text-[#203C73] tracking-tight"
               >
                 Buscar y editar obra
               </h2>

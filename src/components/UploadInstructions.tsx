@@ -19,7 +19,7 @@ const UploadInstructions: React.FC = () => {  return (
         📋 Instrucciones para Cargar Datos
       </h3>
       
-      <div className="bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded mb-4">
+      <div className="bg-primary-light border border-primary-soft text-[#203C73] px-4 py-3 rounded mb-4">
         <p className="text-sm">
           <strong>Formato recomendado:</strong> Excel (.xlsx) o CSV para facilitar la edición
         </p>
@@ -31,7 +31,7 @@ const UploadInstructions: React.FC = () => {  return (
       
       <div className="space-y-3 mb-4">
         <div className="flex items-start gap-3">
-          <TableChart className="text-[#42A5F5] mt-1" />
+          <TableChart className="text-[#203C73] mt-1" />
           <div>
             <div className="font-medium text-sm">Plantilla de contratistas (independiente):</div>
             <div className="text-sm text-gray-600">
@@ -41,7 +41,7 @@ const UploadInstructions: React.FC = () => {  return (
           </div>
         </div>
         <div className="flex items-start gap-3">
-          <TableChart className="text-[#42A5F5] mt-1" />
+          <TableChart className="text-[#203C73] mt-1" />
           <div>
             <div className="font-medium text-sm">Plantilla general:</div>
             <div className="text-sm text-gray-600">
@@ -53,7 +53,7 @@ const UploadInstructions: React.FC = () => {  return (
 
         {Object.entries(columnasPorGrupo).map(([grupo, keys]) => (
           <div key={grupo} className="flex items-start gap-3">
-            <TableChart className="text-[#42A5F5] mt-1" />
+            <TableChart className="text-[#203C73] mt-1" />
             <div>
               <div className="font-medium text-sm">{grupo}</div>
               <div className="text-sm text-gray-600">{keys.join(', ')}</div>
@@ -72,21 +72,21 @@ const UploadInstructions: React.FC = () => {  return (
         </div>
         
         <div className="flex items-start gap-3">
-          <Info className="text-blue-500 mt-1" />
+          <Info className="text-[#203C73] mt-1" />
           <div>
             <div className="font-medium text-sm">Formato de fechas:</div>
             <div className="text-sm text-gray-600">YYYY-MM-DD (ejemplo: 2024-01-15)</div>
           </div>
         </div>
         <div className="flex items-start gap-3">
-          <Info className="text-blue-500 mt-1" />
+          <Info className="text-[#203C73] mt-1" />
           <div>
             <div className="font-medium text-sm">Valores para tipo_obra:</div>
             <div className="text-sm text-gray-600">{PLANTILLA_TIPO_OBRA_VALORES.join(', ')}</div>
           </div>
         </div>
         <div className="flex items-start gap-3">
-          <Info className="text-blue-500 mt-1" />
+          <Info className="text-[#203C73] mt-1" />
           <div>
             <div className="font-medium text-sm">REG-DIST / distrito MINERD:</div>
             <div className="text-sm text-gray-600">Formato 01-01 (equivale a distrito_minerd_sigede en obras)</div>

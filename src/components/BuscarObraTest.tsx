@@ -61,7 +61,7 @@ const BuscarObraTest: React.FC = () => {
           style={{
             padding: '10px 20px',
             fontSize: '16px',
-            backgroundColor: '#42A5F5',
+            backgroundColor: '#203C73',
             color: 'white',
             border: 'none',
             borderRadius: '5px',
@@ -76,7 +76,7 @@ const BuscarObraTest: React.FC = () => {
         <div style={{ 
           padding: '15px', 
           backgroundColor: '#ffebee', 
-          color: '#c62828', 
+          color: '#EE2A24', 
           borderRadius: '5px',
           marginBottom: '20px'
         }}>
@@ -86,7 +86,7 @@ const BuscarObraTest: React.FC = () => {
 
       {loading && (
         <div style={{ textAlign: 'center', padding: '20px' }}>
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#42A5F5] mx-auto"></div>
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#203C73] mx-auto"></div>
           <p>Buscando...</p>
         </div>
       )}
@@ -98,7 +98,7 @@ const BuscarObraTest: React.FC = () => {
           borderRadius: '8px',
           marginTop: '20px'
         }}>
-          <h3 style={{ color: '#42A5F5', marginBottom: '15px' }}>
+          <h3 style={{ color: '#203C73', marginBottom: '15px' }}>
             ✅ Obra Encontrada
           </h3>
           
@@ -206,7 +206,7 @@ const BuscarObraTest: React.FC = () => {
           borderRadius: '8px',
           marginTop: '20px'
         }}>
-          <h3 style={{ color: '#42A5F5', marginBottom: '15px' }}>
+          <h3 style={{ color: '#203C73', marginBottom: '15px' }}>
             📋 Múltiples Obras Encontradas ({obras.length})
           </h3>
           {obras.map((obraItem, index) => (

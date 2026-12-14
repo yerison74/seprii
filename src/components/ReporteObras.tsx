@@ -32,16 +32,7 @@ import {
   BTN_ACCENT,
   BTN_PRIMARY_SM,
 } from '../constants/buttonStyles';
-
-const COLORS: Record<string, string> = {
-  ACTIVA: '#4361EE',
-  INAUGURADA: '#3A86FF',
-  TERMINADA: '#22C55E',
-  DETENIDA: '#FB8500',
-  PRELIMINARES: '#8338EC',
-  'INTERVENIDA MANTENIMIENTO': '#FF006E',
-  'NO ESPECIFICADO': '#94A3B8',
-};
+import { colorEstadoGrafico } from '../constants/brandPalette';
 
 const EMPTY_FILTERS = { ...EMPTY_REPORTE_OBRAS_FILTERS };
 
@@ -193,7 +184,7 @@ const ReporteObras: React.FC<ReporteObrasProps> = ({ refreshTrigger, soloLectura
   };
 
   const getEstadoColor = (estado: string) =>
-    COLORS[estado.toUpperCase()] || '#757575';
+    colorEstadoGrafico(estado);
 
   const estadoData = reporte?.estadisticas?.porEstado?.map((item) => ({
     ...item,
@@ -208,8 +199,8 @@ const ReporteObras: React.FC<ReporteObrasProps> = ({ refreshTrigger, soloLectura
       <div className="bg-white rounded-xl border border-slate-200 px-3 py-3 sm:px-5 shadow-sm shrink-0">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h2 className="text-lg sm:text-xl font-semibold text-slate-800 flex items-center gap-2">
-              <Assessment className="text-[#42A5F5]" sx={{ fontSize: 24 }} />
+            <h2 className="text-lg sm:text-xl font-semibold text-[#203C73] flex items-center gap-2">
+              <Assessment className="text-[#203C73]" sx={{ fontSize: 24 }} />
               Reporte de Obras
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -258,7 +249,7 @@ const ReporteObras: React.FC<ReporteObrasProps> = ({ refreshTrigger, soloLectura
         className="shrink-0"
         badge={
           filtrosActivos > 0 ? (
-            <span className="text-[10px] font-medium text-[#42A5F5] bg-blue-50 px-1.5 py-0.5 rounded-md">
+            <span className="text-[10px] font-medium text-[#203C73] bg-primary-light px-1.5 py-0.5 rounded-md">
               {filtrosActivos} activo{filtrosActivos !== 1 ? 's' : ''}
             </span>
           ) : undefined
@@ -283,14 +274,14 @@ const ReporteObras: React.FC<ReporteObrasProps> = ({ refreshTrigger, soloLectura
       </SeccionColapsable>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-800 px-3 py-2 rounded-xl text-sm shrink-0">
+        <div className="bg-[#EE2A24]/10 border border-[#EE2A24]/20 text-[#EE2A24] px-3 py-2 rounded-xl text-sm shrink-0">
           {error}
         </div>
       )}
 
       {loading && !reporte && (
         <div className="flex-1 flex items-center justify-center min-h-[8rem]">
-          <div className="animate-spin rounded-full h-10 w-10 border-2 border-slate-200 border-t-[#42A5F5]" />
+          <div className="animate-spin rounded-full h-10 w-10 border-2 border-slate-200 border-t-[#203C73]" />
         </div>
       )}
 

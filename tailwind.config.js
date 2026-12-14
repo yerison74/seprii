@@ -9,14 +9,19 @@ module.exports = {
     extend: {
       colors: {
         primary: {
-          main: '#42A5F5',
-          light: '#e3f2fd',
-          soft: '#bbdefb',
-          DEFAULT: '#42A5F5',
+          main: '#203C73',
+          light: '#E8EDF5',
+          soft: '#C5D0E4',
+          DEFAULT: '#203C73',
+        },
+        brand: {
+          blue: '#203C73',
+          red: '#EE2A24',
+          white: '#FFFFFF',
         },
         secondary: {
-          main: '#FFA726',
-          DEFAULT: '#FFA726',
+          main: '#EE2A24',
+          DEFAULT: '#EE2A24',
         },
         warm: {
           50: '#fafaf9',

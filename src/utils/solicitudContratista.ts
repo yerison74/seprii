@@ -21,8 +21,8 @@ export function esEstadoTerminal(estado: string | null | undefined): boolean {
 
 export function colorEstadoSolicitudContratista(
   estado: string | null | undefined
-): 'default' | 'primary' | 'warning' | 'success' {
-  if (estado === 'detenido') return 'warning';
+): 'default' | 'primary' | 'warning' | 'success' | 'error' {
+  if (estado === 'detenido') return 'error';
   if (estado === 'completado') return 'success';
   return 'primary';
 }

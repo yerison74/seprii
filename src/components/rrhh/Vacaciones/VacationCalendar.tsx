@@ -125,7 +125,7 @@ const VacationCalendar: React.FC<VacationCalendarProps> = ({ vacaciones }) => {
               className={[
                 'aspect-square rounded-lg border text-xs flex flex-col items-center justify-center gap-0.5 transition-colors',
                 esHoy
-                  ? 'border-blue-500 bg-blue-50 text-blue-700 font-semibold'
+                  ? 'border-[#203C73] bg-primary-light text-[#203C73] font-semibold'
                   : 'border-transparent bg-slate-50 text-slate-700 hover:bg-slate-100',
               ].join(' ')}
             >
@@ -134,7 +134,7 @@ const VacationCalendar: React.FC<VacationCalendarProps> = ({ vacaciones }) => {
                 <span className="flex items-center gap-0.5">
                   {tieneAprobada && <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />}
                   {tienePendiente && <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />}
-                  {tieneRechazada && <span className="h-1.5 w-1.5 rounded-full bg-red-400" />}
+                  {tieneRechazada && <span className="h-1.5 w-1.5 rounded-full bg-[#EE2A24]" />}
                 </span>
               )}
             </div>
@@ -150,7 +150,7 @@ const VacationCalendar: React.FC<VacationCalendarProps> = ({ vacaciones }) => {
           <span className="h-2 w-2 rounded-full bg-amber-400" /> Pendiente
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-red-400" /> Rechazada
+          <span className="h-2 w-2 rounded-full bg-[#EE2A24]" /> Rechazada
         </span>
       </div>
     </div>

@@ -55,7 +55,7 @@ const PoncheView: React.FC<PoncheViewProps> = ({ registros }) => {
           <select
             value={mes}
             onChange={(e) => setMes(e.target.value)}
-            className="h-10 min-w-[180px] rounded-lg border border-slate-200/80 bg-white px-3 text-sm text-slate-700 outline-none shadow-sm focus:border-blue-300 focus:ring-2 focus:ring-blue-400/20 transition-all duration-200"
+            className="h-10 min-w-[180px] rounded-lg border border-slate-200/80 bg-white px-3 text-sm text-slate-700 outline-none shadow-sm focus:border-primary-soft focus:ring-2 focus:ring-blue-400/20 transition-all duration-200"
           >
             {opcionesMes.map((o) => (
               <option key={o.value} value={o.value}>

@@ -1,30 +1,37 @@
 import { createTheme } from '@mui/material/styles';
 
 /**
- * Tema minimalista y cálido, manteniendo la línea azul del proyecto (#42A5F5 / #1976D2).
- * Colores menos sólidos: fondos suaves, acentos en azul claro.
+ * Tema institucional SEPRI: azul #203C73 como identidad, rojo #EE2A24 para alertas,
+ * blanco #FFFFFF en superficies.
  */
 export const appTheme = createTheme({
   palette: {
     primary: {
-      main: '#42A5F5',
-      light: '#e3f2fd',
-      dark: '#1976D2',
+      main: '#203C73',
+      light: '#E8EDF5',
+      dark: '#182F5C',
+      contrastText: '#FFFFFF',
     },
     secondary: {
-      main: '#FFA726',
-      light: '#ffcc80',
-      dark: '#f57c00',
+      main: '#EE2A24',
+      light: '#FDECEA',
+      dark: '#C8221E',
+      contrastText: '#FFFFFF',
+    },
+    error: {
+      main: '#EE2A24',
+      light: '#FDECEA',
+      dark: '#C8221E',
     },
     background: {
-      default: '#fafaf9',
-      paper: '#ffffff',
+      default: '#FFFFFF',
+      paper: '#FFFFFF',
     },
     text: {
-      primary: '#292524',
-      secondary: '#78716c',
+      primary: '#1C2434',
+      secondary: '#5C6778',
     },
-    divider: '#e7e5e4',
+    divider: '#E4E8EF',
   },
   shape: {
     borderRadius: 12,

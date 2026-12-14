@@ -163,7 +163,7 @@ const HistorialDialog: React.FC<HistorialDialogProps> = ({
                 const movimientoDetenido =
                   movimiento.estado_resultante === 'detenido';
                 const colorBorde = movimientoDetenido
-                  ? '#c62828'
+                  ? '#EE2A24'
                   : esUltimo
                     ? 'primary.main'
                     : 'divider';
@@ -172,7 +172,7 @@ const HistorialDialog: React.FC<HistorialDialogProps> = ({
                   : esUltimo
                     ? 'rgba(66, 165, 245, 0.05)'
                     : 'background.paper';
-                const colorCirculo = movimientoDetenido ? '#c62828' : 'primary.main';
+                const colorCirculo = movimientoDetenido ? '#EE2A24' : 'primary.main';
 
                 return (
                   <Paper
@@ -420,7 +420,7 @@ const HistorialDialog: React.FC<HistorialDialogProps> = ({
                           borderLeft: '3px solid',
                           borderColor:
                             movimiento.estado_resultante === 'detenido'
-                              ? '#c62828'
+                              ? '#EE2A24'
                               : 'info.main',
                         }}
                       >

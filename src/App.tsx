@@ -152,7 +152,7 @@ function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-warm-50 flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="animate-spin rounded-full h-16 w-16 border-2 border-primary-light border-t-primary" />
       </div>
     );
@@ -163,31 +163,33 @@ function App() {
   }
 
   return (
-    <div className="min-h-screen bg-warm-50 flex">
-      {/* Sidebar minimalista desplegable */}
+    <div className="min-h-screen bg-[#F3F5F9] flex">
+      {/* Sidebar institucional */}
       {tabs.length > 0 && (!tramitesOnly || tabs.length > 1) && (
         <aside
           className={`
-            flex-shrink-0 bg-white border-r border-warm-200 flex flex-col shadow-soft
+            flex-shrink-0 bg-[#203C73] text-white flex flex-col shadow-soft
             transition-[width] duration-300 ease-in-out overflow-hidden
             ${sidebarOpen ? 'w-56 sm:w-64' : 'w-[72px]'}
           `}
           role="navigation"
           aria-label="Menú principal"
         >
-          <div className={`border-b border-warm-200 flex items-center ${sidebarOpen ? 'p-4 gap-2' : 'p-3 justify-center'}`}>
-            {tramitesOnly ? (
-              <FollowTheSigns className="shrink-0 text-2xl text-primary" />
-            ) : (
-              <Assignment className="shrink-0 text-2xl text-primary" />
-            )}
+          <div className={`flex items-center ${sidebarOpen ? 'p-4 gap-2' : 'p-3 justify-center'}`}>
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EE2A24] text-white">
+              {tramitesOnly ? (
+                <FollowTheSigns className="shrink-0 text-xl text-white" />
+              ) : (
+                <Assignment className="shrink-0 text-xl text-white" />
+              )}
+            </span>
             {sidebarOpen && (
-              <span className="font-semibold text-sm sm:text-base truncate text-stone-700">
+              <span className="font-semibold text-sm sm:text-base truncate text-white">
                 {tramitesOnly ? 'Trámites' : 'SEPRI'}
               </span>
             )}
           </div>
-          <nav className="flex-1 py-3 overflow-y-auto overflow-x-hidden">
+          <nav className="flex-1 py-3 px-2 space-y-1 overflow-y-auto overflow-x-hidden">
             {tabs.map((tab) => (
               <button
                 key={tab.index}
@@ -198,13 +200,13 @@ function App() {
                 id={`simple-tab-${tab.index}`}
                 title={!sidebarOpen ? tab.label : undefined}
                 className={`
-                  w-full flex items-center font-medium text-sm
+                  w-full flex items-center font-medium text-sm rounded-xl
                   transition-all duration-200
-                  ${sidebarOpen ? 'gap-3 px-4 py-3 text-left' : 'justify-center p-3'}
+                  ${sidebarOpen ? 'gap-3 px-3 py-2.5 text-left' : 'justify-center p-3'}
                   ${
                     tabValue === tab.index
-                      ? 'bg-primary-light text-primary border-l-4 border-primary'
-                      : 'text-stone-600 hover:bg-warm-50 border-l-4 border-transparent'
+                      ? 'bg-white/15 text-white'
+                      : 'text-white/85 hover:bg-white/10 hover:text-white'
                   }
                 `}
               >
@@ -220,14 +222,14 @@ function App() {
 
       {/* Contenido principal: header + área de contenido */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="bg-white border-b border-warm-200 shadow-soft flex-shrink-0">
+        <header className="bg-white shadow-soft flex-shrink-0">
           <div className="px-3 sm:px-4 md:px-6 py-3 sm:py-3.5">
             <div className="flex items-center gap-3">
               {tabs.length > 0 && (!tramitesOnly || tabs.length > 1) && (
                 <button
                   type="button"
                   onClick={() => setSidebarOpen((o) => !o)}
-                  className="flex-shrink-0 p-2 rounded-lg text-stone-600 hover:bg-warm-100 hover:text-stone-800 transition-colors"
+                  className="flex-shrink-0 p-2 rounded-lg text-[#203C73] hover:bg-primary-light transition-colors"
                   title={sidebarOpen ? 'Contraer menú' : 'Expandir menú'}
                   aria-label={sidebarOpen ? 'Contraer menú' : 'Expandir menú'}
                 >
@@ -238,7 +240,7 @@ function App() {
                   )}
                 </button>
               )}
-              <h1 className="text-base sm:text-lg md:text-xl font-semibold flex-grow text-stone-800 truncate min-w-0">
+              <h1 className="text-base sm:text-lg md:text-xl font-semibold flex-grow text-[#1C2434] truncate min-w-0">
                 {tramitesOnly
                   ? 'Sistema de Seguimiento de Trámites'
                   : 'Seguimiento de Procesos Internos'}
@@ -251,14 +253,16 @@ function App() {
                     evaluarAlAbrir={true}
                   />
                 )}
-                <span className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-warm-100 text-sm font-medium text-stone-700 border border-warm-200">
-                  <Person sx={{ fontSize: 18 }} className="text-stone-500" />
+                <span className="hidden sm:inline-flex items-center gap-2 px-2 py-1 rounded-full text-sm font-medium text-[#1C2434]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#203C73] text-white">
+                    <Person sx={{ fontSize: 18 }} />
+                  </span>
                   <span>{user.nombre} {user.apellido}</span>
                 </span>
                 <button
                   type="button"
                   onClick={logout}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-warm-100 hover:bg-warm-200 text-stone-700 text-sm font-medium border border-warm-200 hover:border-stone-300 transition-all duration-200"
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-[#1C2434] text-sm font-medium transition-all duration-200"
                   title="Cerrar sesión"
                 >
                   <Logout sx={{ fontSize: 18 }} />
@@ -267,10 +271,13 @@ function App() {
               </div>
             </div>
           </div>
+          <div className="px-4 pb-0" aria-hidden>
+            <div className="h-[3px] rounded-full bg-[#EE2A24]" />
+          </div>
         </header>
 
-        <main className="flex-1 px-1 sm:px-2 md:px-3 lg:px-4 py-2 sm:py-3 md:py-4 overflow-auto">
-          <div className="bg-white rounded-xl shadow-soft border border-warm-200/80 w-full min-h-0">
+        <main className="flex-1 px-2 sm:px-3 md:px-4 lg:px-5 py-3 sm:py-4 overflow-auto bg-[#F3F5F9]">
+          <div className="w-full min-h-0">
             {!tramitesOnly && (
             <>
               {hasPermission('ver_dashboard') && (

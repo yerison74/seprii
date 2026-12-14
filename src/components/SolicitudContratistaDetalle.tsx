@@ -568,7 +568,7 @@ export default function SolicitudContratistaDetalle() {
                       width: 10,
                       height: 10,
                       borderRadius: '50%',
-                      bgcolor: m.estado_resultante === 'completado' ? 'success.main' : m.estado_resultante === 'detenido' ? 'warning.main' : 'primary.main',
+                      bgcolor: m.estado_resultante === 'completado' ? 'success.main' : m.estado_resultante === 'detenido' ? '#EE2A24' : 'primary.main',
                     }}
                   />
                   <Paper

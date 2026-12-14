@@ -103,7 +103,7 @@ const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
                   aria-selected={index === highlighted}
                   className={`${CA_SUGERENCIAS_ITEM} ${
                     index === highlighted
-                      ? '!bg-primary-light/50 !shadow-soft text-[#1565C0] font-medium'
+                      ? '!bg-primary-light/50 !shadow-soft text-[#203C73] font-medium'
                       : ''
                   }`}
                   onMouseDown={(e) => e.preventDefault()}

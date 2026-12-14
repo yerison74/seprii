@@ -41,7 +41,7 @@ export const GT_ALERTA =
 
 export const GT_ALERTA_INFO = `${GT_ALERTA} bg-amber-50/70 text-amber-900`;
 export const GT_ALERTA_OK = `${GT_ALERTA} bg-emerald-50/70 text-emerald-800`;
-export const GT_ALERTA_ERROR = `${GT_ALERTA} bg-red-50/70 text-red-800`;
+export const GT_ALERTA_ERROR = `${GT_ALERTA} bg-[#EE2A24]/10 text-[#EE2A24]`;
 
 export const GT_BLOQUE_FORM = `rounded-xl p-4 sm:p-5 space-y-4 ${SEPRI_INSET}`;
 

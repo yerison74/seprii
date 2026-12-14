@@ -47,7 +47,7 @@ export const COLABORADORES_MOCK: ColaboradorMock[] = [
     cargo: 'Analista de RRHH',
     correo: 'ana.martinez@empresa.com',
     estado: 'Activo',
-    avatarClass: 'bg-blue-600',
+    avatarClass: 'bg-[#203C73]',
   },
   {
     id: '2',
@@ -57,7 +57,7 @@ export const COLABORADORES_MOCK: ColaboradorMock[] = [
     cargo: 'Supervisor de Obra',
     correo: 'carlos.perez@empresa.com',
     estado: 'Activo',
-    avatarClass: 'bg-blue-600',
+    avatarClass: 'bg-[#203C73]',
   },
   {
     id: '3',

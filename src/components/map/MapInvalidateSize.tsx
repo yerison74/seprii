@@ -15,7 +15,13 @@ export function MapInvalidateSize({ center, zoom }: MapInvalidateSizeProps) {
 
   useEffect(() => {
     const invalidate = () => {
-      map.invalidateSize({ animate: false });
+      const el = map.getContainer();
+      if (!el?.isConnected || el.clientWidth === 0 || el.clientHeight === 0) return;
+      try {
+        map.invalidateSize({ animate: false });
+      } catch {
+        /* el mapa puede estar oculto o en proceso de desmontaje */
+      }
     };
 
     invalidate();

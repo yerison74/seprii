@@ -93,8 +93,8 @@ function rolLabel(rol: string) {
 }
 
 const AVATAR_COLORS = [
-  'bg-[#42A5F5]',
-  'bg-sky-500',
+  'bg-[#203C73]',
+  'bg-primary-light0',
   'bg-violet-500',
   'bg-teal-500',
   'bg-amber-500',
@@ -554,7 +554,7 @@ const Administracion: React.FC = () => {
                   </div>
                   {isNuevo && colabEncontrado && (
                     <p
-                      className="inline-flex items-center gap-1.5 text-xs text-[#1E88E5] bg-primary-light/50 rounded-xl px-2.5 py-1.5"
+                      className="inline-flex items-center gap-1.5 text-xs text-[#203C73] bg-primary-light/50 rounded-xl px-2.5 py-1.5"
                       role="status"
                     >
                       <Link2 size={13} strokeWidth={1.75} />
@@ -887,7 +887,7 @@ const Administracion: React.FC = () => {
                       {!u.area || u.area === 'Ninguna' ? '—' : u.area}
                     </td>
                     <td className={GT_TABLA_TD}>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary-light/60 text-[#1E88E5] shadow-soft">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-primary-light/60 text-[#203C73] shadow-soft">
                         {rolLabel(u.rol)}
                       </span>
                     </td>

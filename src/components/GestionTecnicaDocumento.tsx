@@ -92,7 +92,7 @@ const dropdownListClass = 'sepri-dropdown-scroll max-h-48 overflow-y-auto oversc
 const dropdownItemClass =
   'w-full text-left px-3 py-2.5 mx-0.5 rounded-lg text-sm text-slate-700 bg-white cursor-pointer select-none transition-colors duration-100 hover:bg-slate-50 active:bg-slate-100 outline-none border-0 shadow-none appearance-none';
 
-const dropdownItemActiveClass = 'bg-[#42A5F5]/10 text-[#1E88E5] font-medium hover:bg-[#42A5F5]/15';
+const dropdownItemActiveClass = 'bg-[#203C73]/10 text-[#203C73] font-medium hover:bg-[#203C73]/15';
 
 function SelectPersonalizado({
   id,
@@ -201,7 +201,7 @@ function SelectPersonalizado({
                       }}
                     >
                       <span className="truncate">{opcion.label}</span>
-                      {activa && <Check sx={{ fontSize: 16 }} className="shrink-0 text-[#42A5F5]" />}
+                      {activa && <Check sx={{ fontSize: 16 }} className="shrink-0 text-[#203C73]" />}
                     </div>
                   </li>
                 );
@@ -276,7 +276,7 @@ function ItemSeleccionado({
       <button
         type="button"
         onClick={onQuitar}
-        className="shrink-0 text-xs font-medium text-slate-500 hover:text-red-600 transition-colors px-2 py-1 rounded-lg hover:bg-white/80"
+        className="shrink-0 text-xs font-medium text-slate-500 hover:text-[#EE2A24] transition-colors px-2 py-1 rounded-lg hover:bg-white/80"
       >
         Quitar
       </button>
@@ -418,7 +418,7 @@ function TablaObrasDocumento({
                   className={`inline-flex px-2 py-0.5 rounded-md text-[10px] font-medium ${
                     fila.tipo_gestion === TIPO_OBRA_GESTION_MANTENIMIENTO
                       ? 'bg-amber-50 text-amber-700'
-                      : 'bg-sky-50 text-sky-700'
+                      : 'bg-primary-light text-[#203C73]'
                   }`}
                 >
                   {fila.tipo_gestion ?? TIPO_OBRA_GESTION_ARRASTRE}
@@ -435,7 +435,7 @@ function TablaObrasDocumento({
                   <button
                     type="button"
                     onClick={() => onQuitar(fila)}
-                    className="p-1 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
+                    className="p-1 text-slate-400 hover:text-[#EE2A24] hover:bg-[#EE2A24]/10 rounded-lg transition-colors"
                   >
                     <Close sx={{ fontSize: 14 }} />
                   </button>
@@ -471,8 +471,8 @@ function BadgeEstatusMovimiento({ estatus }: { estatus?: string | null }) {
     estatus === 'Certificada'
       ? 'bg-emerald-50/90 text-emerald-700'
       : estatus === 'Detenida'
-        ? 'bg-amber-50/90 text-amber-800'
-        : 'bg-blue-50/90 text-blue-600';
+        ? 'bg-[#EE2A24]/10 text-[#EE2A24]'
+        : 'bg-primary-light/90 text-[#203C73]';
   return (
     <span className={`inline-flex px-2 py-0.5 rounded-lg text-[11px] font-medium shadow-[0_1px_2px_rgba(15,23,42,0.05)] ${clases}`}>
       {estatus}
@@ -553,7 +553,7 @@ function ListaDocumentosUnificada({
 
       {cargando && lista.length === 0 ? (
         <div className="flex items-center justify-center min-h-[5rem]">
-          <div className="animate-spin rounded-full h-7 w-7 border-2 border-slate-200 border-t-[#42A5F5]" />
+          <div className="animate-spin rounded-full h-7 w-7 border-2 border-slate-200 border-t-[#203C73]" />
         </div>
       ) : lista.length === 0 ? (
         <div className={GT_VACIO}>
@@ -607,7 +607,7 @@ function ListaDocumentosUnificada({
                         <span
                           className={`inline-flex w-fit px-1.5 py-0.5 rounded-md text-[10px] font-medium ${
                             actividad.etiqueta === 'Modificado'
-                              ? 'bg-blue-50 text-blue-700'
+                              ? 'bg-primary-light text-[#203C73]'
                               : 'bg-emerald-50 text-emerald-700'
                           }`}
                         >
@@ -1373,6 +1373,9 @@ const GestionTecnicaDocumento: React.FC<GestionTecnicaDocumentoProps> = ({ soloL
         `${r.documentosCreados} documento(s) creado(s)`,
         r.documentosActualizados > 0 ? `${r.documentosActualizados} actualizado(s)` : '',
         `${r.movimientosCreados} movimiento(s) registrado(s)`,
+        (r.movimientosSincronizados ?? 0) > 0
+          ? `${r.movimientosSincronizados} en Seguimiento de trámite`
+          : '',
         r.adendasCreadas > 0 ? `${r.adendasCreadas} adenda(s) creada(s)` : '',
         r.adendasActualizadas > 0 ? `${r.adendasActualizadas} adenda(s) actualizada(s)` : '',
       ].filter(Boolean);
@@ -1464,7 +1467,7 @@ const GestionTecnicaDocumento: React.FC<GestionTecnicaDocumentoProps> = ({ soloL
 
       {error && (
         <div className={GT_ALERTA_ERROR}>
-          <ErrorOutline sx={{ fontSize: 18 }} className="shrink-0 mt-0.5 text-red-500" />
+          <ErrorOutline sx={{ fontSize: 18 }} className="shrink-0 mt-0.5 text-[#EE2A24]" />
           <span>{error}</span>
         </div>
       )}
@@ -1697,7 +1700,7 @@ const GestionTecnicaDocumento: React.FC<GestionTecnicaDocumentoProps> = ({ soloL
                               }}
                             >
                               <span className="flex items-baseline gap-1.5 min-w-0">
-                                <span className="font-mono text-xs text-[#42A5F5] shrink-0">{id || '—'}</span>
+                                <span className="font-mono text-xs text-[#203C73] shrink-0">{id || '—'}</span>
                                 <span className="text-slate-600 truncate">{obra.nombre}</span>
                               </span>
                               {(obra.contrato || obra.municipio) && (
@@ -2126,7 +2129,7 @@ const GestionTecnicaDocumento: React.FC<GestionTecnicaDocumentoProps> = ({ soloL
                       </div>
                       {movPdfFile ? (
                         <div className="flex items-center gap-2 rounded-xl bg-emerald-50/80 px-3 py-2 text-xs text-emerald-800">
-                          <PictureAsPdf sx={{ fontSize: 16 }} className="text-red-500 shrink-0" />
+                          <PictureAsPdf sx={{ fontSize: 16 }} className="text-[#EE2A24] shrink-0" />
                           <span className="truncate">
                             {movPdfFile.name} ({(movPdfFile.size / 1024 / 1024).toFixed(2)} MB)
                           </span>
@@ -2189,7 +2192,7 @@ const GestionTecnicaDocumento: React.FC<GestionTecnicaDocumentoProps> = ({ soloL
 
               {loadingMov ? (
                 <div className="flex items-center justify-center min-h-[5rem]">
-                  <div className="animate-spin rounded-full h-7 w-7 border-2 border-slate-200 border-t-[#42A5F5]" />
+                  <div className="animate-spin rounded-full h-7 w-7 border-2 border-slate-200 border-t-[#203C73]" />
                 </div>
               ) : movimientos.length === 0 ? (
                 <EstadoVacio>Sin movimientos registrados.</EstadoVacio>

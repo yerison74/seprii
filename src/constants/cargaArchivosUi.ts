@@ -38,7 +38,7 @@ export const CA_ALERTA =
   'flex items-start gap-2.5 px-3.5 py-2.5 rounded-xl text-sm shrink-0 shadow-soft';
 
 export const CA_ALERTA_OK = `${CA_ALERTA} bg-emerald-50/80 text-emerald-800`;
-export const CA_ALERTA_ERROR = `${CA_ALERTA} bg-red-50/80 text-red-800`;
+export const CA_ALERTA_ERROR = `${CA_ALERTA} bg-[#EE2A24]/10 text-[#EE2A24]`;
 
 export const CA_DROPZONE =
   `flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-stone-200/90 bg-warm-50/50 px-4 py-8 text-center transition-colors hover:border-primary/40 hover:bg-primary-light/20 cursor-pointer`;
@@ -59,7 +59,7 @@ export const CA_SUGERENCIAS_EMPTY =
   'px-3.5 py-4 mx-0.5 rounded-xl text-sm text-stone-500 text-center bg-white/60';
 
 export const CA_SUGERENCIAS_BADGE_SIGEDE =
-  'inline-flex font-mono text-xs font-semibold text-[#1565C0] bg-primary-light/60 px-2 py-0.5 rounded-lg';
+  'inline-flex font-mono text-xs font-semibold text-[#203C73] bg-primary-light/60 px-2 py-0.5 rounded-lg';
 
 export const CA_SUGERENCIAS_BADGE_DIST =
   'inline-flex text-[11px] font-medium text-stone-600 bg-warm-100/90 px-2 py-0.5 rounded-lg';

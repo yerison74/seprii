@@ -26,8 +26,8 @@ import {
 type VistaRh = 'lista' | 'formulario-colab' | 'formulario-vacacion';
 
 const AVATAR_COLORS = [
-  'bg-[#42A5F5]',
-  'bg-sky-500',
+  'bg-[#203C73]',
+  'bg-primary-light0',
   'bg-violet-500',
   'bg-teal-500',
   'bg-amber-500',

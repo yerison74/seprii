@@ -87,20 +87,20 @@ export default function NotificacionesTiempo({
       <button
         type="button"
         onClick={() => setAbierto((o) => !o)}
-        className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-warm-100 hover:bg-primary-light border border-warm-200 hover:border-primary-soft transition-all duration-200 text-stone-600 hover:text-primary"
+        className="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-transparent hover:bg-primary-light transition-all duration-200 text-[#203C73]"
         title="Notificaciones por tiempo del trámite"
         aria-label="Notificaciones"
       >
         <Notifications sx={{ fontSize: 22 }} />
         {notificaciones.length > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 rounded-full bg-amber-500 text-white text-xs font-semibold flex items-center justify-center px-1.5 ring-2 ring-white shadow-soft">
+          <span className="absolute -top-0.5 -right-0.5 min-w-[20px] h-5 rounded-full bg-[#EE2A24] text-white text-xs font-semibold flex items-center justify-center px-1.5 ring-2 ring-white shadow-soft">
             {notificaciones.length > 99 ? '99+' : notificaciones.length}
           </span>
         )}
       </button>
       {abierto && (
         <div className="absolute right-0 top-full mt-1 w-[360px] max-w-[calc(100vw-2rem)] max-h-[70vh] overflow-hidden bg-white rounded-xl shadow-soft-lg border border-warm-200 z-50">
-          <div className="px-3 py-2.5 border-b border-warm-200 bg-warm-50 font-semibold text-stone-700">
+          <div className="px-3 py-2.5 border-b border-warm-200 bg-primary-light font-semibold text-[#203C73]">
             Notificaciones de trámites (tiempo)
           </div>
           <div className="overflow-y-auto max-h-[60vh]">
@@ -122,9 +122,9 @@ export default function NotificacionesTiempo({
                       <span
                         className={`shrink-0 mt-0.5 w-2 h-2 rounded-full ${
                           n.porcentaje === 100
-                            ? 'bg-amber-500'
+                            ? 'bg-[#EE2A24]'
                             : n.porcentaje === 70
-                            ? 'bg-amber-400'
+                            ? 'bg-[#EE2A24]/70'
                             : 'bg-primary-soft'
                         }`}
                         title={`${n.porcentaje}% del tiempo`}

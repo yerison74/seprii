@@ -6,24 +6,15 @@ import { RD_CENTER, RD_DEFAULT_ZOOM } from '../data/provinciasRD';
 import type { ObraUbicacionGps } from '../types/database';
 import { parseGpsCoords } from '../utils/mapUtils';
 import { ensureLeafletIcons } from './map/leafletSetup';
+import { colorEstadoGrafico } from '../constants/brandPalette';
 import { MapInvalidateSize } from './map/MapInvalidateSize';
 
 ensureLeafletIcons();
 
 export { parseGpsCoords } from '../utils/mapUtils';
 
-const ESTADO_COLORS: Record<string, string> = {
-  ACTIVA: '#4361EE',
-  INAUGURADA: '#3A86FF',
-  TERMINADA: '#22C55E',
-  DETENIDA: '#FB8500',
-  PRELIMINARES: '#8338EC',
-  'INTERVENIDA MANTENIMIENTO': '#FF006E',
-  'NO ESPECIFICADO': '#94A3B8',
-};
-
 function getEstadoColor(estado: string): string {
-  return ESTADO_COLORS[estado.toUpperCase()] || '#757575';
+  return colorEstadoGrafico(estado);
 }
 
 interface ReporteObrasMapProps {
@@ -137,7 +128,7 @@ const ReporteObrasMap: React.FC<ReporteObrasMapProps> = ({ obras = [], height = 
         zoomControl={true}
         dragging={true}
         doubleClickZoom={true}
-        preferCanvas={markers.length > 40}
+        preferCanvas={false}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'

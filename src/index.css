@@ -21,6 +21,8 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #f3f5f9;
+  color: #1c2434;
 }
 
 code {
@@ -33,6 +35,22 @@ code {
   width: 100%;
   margin: 0;
   padding: 0;
+}
+
+/* Preflight está desactivado: quita el borde negro nativo de botones y campos. */
+#root button,
+#root input,
+#root select,
+#root textarea {
+  border: 0 solid transparent;
+  outline: none;
+  font-family: inherit;
+}
+
+#root button {
+  background-color: transparent;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 /* Scroll discreto en paneles desplegables (preflight desactivado) */
@@ -74,12 +92,12 @@ code {
   }
 
   #root .sepri-btn-primary {
-    @apply rounded-xl bg-[#42A5F5] text-white hover:bg-[#1E88E5] px-4 py-2.5 text-sm;
-    box-shadow: 0 2px 8px -2px rgba(66, 165, 245, 0.45);
+    @apply rounded-xl bg-[#203C73] text-white hover:bg-[#182F5C] px-4 py-2.5 text-sm;
+    box-shadow: 0 2px 8px -2px rgba(32, 60, 115, 0.4);
   }
 
   #root .sepri-btn-primary:hover:not(:disabled) {
-    box-shadow: 0 4px 14px -2px rgba(66, 165, 245, 0.5);
+    box-shadow: 0 4px 14px -2px rgba(32, 60, 115, 0.45);
   }
 
   #root .sepri-btn-primary.sepri-btn-sm {
@@ -99,10 +117,10 @@ code {
   }
 
   #root .sepri-btn-danger {
-    @apply rounded-xl bg-red-500 text-white hover:bg-red-600 px-4 py-2.5 text-sm;
+    @apply rounded-xl bg-[#EE2A24] text-white hover:bg-[#C8221E] px-4 py-2.5 text-sm;
     box-shadow:
-      0 1px 2px rgba(220, 38, 38, 0.15),
-      0 4px 14px -2px rgba(239, 68, 68, 0.3);
+      0 1px 2px rgba(238, 42, 36, 0.16),
+      0 4px 14px -2px rgba(238, 42, 36, 0.28);
   }
 
   #root .sepri-btn-danger.sepri-btn-sm {
@@ -115,12 +133,12 @@ code {
   }
 
   #root .sepri-btn-link {
-    @apply rounded-lg bg-transparent text-[#42A5F5] hover:text-[#1E88E5] hover:bg-[#42A5F5]/[0.06] px-2 py-1 text-xs;
+    @apply rounded-lg bg-transparent text-[#203C73] hover:text-[#182F5C] hover:bg-[#203C73]/[0.06] px-2 py-1 text-xs;
     box-shadow: none;
   }
 
   #root .sepri-btn-icon {
-    @apply rounded-lg bg-transparent text-slate-400 hover:text-red-500 hover:bg-red-50/80 p-1.5;
+    @apply rounded-lg bg-transparent text-slate-400 hover:text-[#EE2A24] hover:bg-[#EE2A24]/10 p-1.5;
     box-shadow: none;
   }
 
@@ -130,7 +148,7 @@ code {
   }
 
   #root .sepri-field:focus {
-    box-shadow: 0 0 0 3px rgba(66, 165, 245, 0.1), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
+    box-shadow: 0 0 0 3px rgba(32, 60, 115, 0.14), 0 2px 8px -2px rgba(15, 23, 42, 0.06);
   }
 
   #root .sepri-table tbody tr {
@@ -142,7 +160,7 @@ code {
   }
 
   #root .sepri-table tbody tr.sepri-row-active {
-    @apply bg-[#42A5F5]/[0.08] hover:bg-[#42A5F5]/10;
+    @apply bg-[#203C73]/[0.08] hover:bg-[#203C73]/10;
   }
 
   #root .sepri-table tbody td {
@@ -151,5 +169,21 @@ code {
 
   #root .sepri-table tbody tr:last-child td {
     @apply border-b-0;
+  }
+
+  #root .sepri-modulo-banner .sepri-btn-primary {
+    @apply bg-white text-[#203C73] hover:bg-primary-light;
+    box-shadow: none;
+  }
+
+  #root .sepri-modulo-banner .sepri-btn-secondary,
+  #root .sepri-modulo-banner .sepri-btn-accent {
+    @apply bg-white/15 text-white hover:bg-white/25 hover:text-white;
+    box-shadow: none;
+  }
+
+  #root .sepri-modulo-banner .sepri-btn-ghost,
+  #root .sepri-modulo-banner .sepri-btn-link {
+    @apply text-white hover:text-white hover:bg-white/15;
   }
 }

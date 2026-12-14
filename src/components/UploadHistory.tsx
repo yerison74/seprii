@@ -1060,8 +1060,8 @@ const TramiteHistory: React.FC<TramiteHistoryProps> = ({ soloLectura = false }) 
                       sx={{
                         cursor: 'pointer',
                         '&:hover': { backgroundColor: 'action.hover' },
-                        borderLeft: tramite.estado === 'completado' ? '4px solid #4CAF50' : tramite.estado === 'detenido' || tiempoStatus[tramite.id] === 'exceeded' ? '4px solid #F44336' : tramite.proceso && tiempoStatus[tramite.id] === 'warning' ? '4px solid #ff9800' : 'none',
-                        backgroundColor: tramite.estado === 'detenido' || tiempoStatus[tramite.id] === 'exceeded' ? 'rgba(244, 67, 54, 0.04)' : tramite.proceso && tiempoStatus[tramite.id] === 'warning' ? 'rgba(255, 152, 0, 0.08)' : 'inherit'
+                        borderLeft: tramite.estado === 'completado' ? '4px solid #4CAF50' : tramite.estado === 'detenido' || tiempoStatus[tramite.id] === 'exceeded' ? '4px solid #EE2A24' : tramite.proceso && tiempoStatus[tramite.id] === 'warning' ? '4px solid #ff9800' : 'none',
+                        backgroundColor: tramite.estado === 'detenido' || tiempoStatus[tramite.id] === 'exceeded' ? 'rgba(238, 42, 36, 0.06)' : tramite.proceso && tiempoStatus[tramite.id] === 'warning' ? 'rgba(255, 152, 0, 0.08)' : 'inherit'
                       }}
                     >
                       <TableCell>
@@ -1189,9 +1189,9 @@ const TramiteHistory: React.FC<TramiteHistoryProps> = ({ soloLectura = false }) 
                       flexDirection: 'column',
                       cursor: 'pointer',
                       transition: 'transform 0.2s, box-shadow 0.2s',
-                      border: tramite.estado === 'completado' ? '2px solid #4CAF50' : tramite.estado === 'detenido' || tiempoStatus[tramite.id] === 'exceeded' ? '2px solid #F44336' : tramite.proceso && tiempoStatus[tramite.id] === 'warning' ? '2px solid #ff9800' : 'none',
-                      borderLeft: tramite.estado === 'completado' ? '4px solid #4CAF50' : tramite.estado === 'detenido' || tiempoStatus[tramite.id] === 'exceeded' ? '4px solid #F44336' : tramite.proceso && tiempoStatus[tramite.id] === 'warning' ? '4px solid #ff9800' : 'none',
-                      backgroundColor: tramite.estado === 'completado' ? 'rgba(76, 175, 80, 0.05)' : tramite.estado === 'detenido' || tiempoStatus[tramite.id] === 'exceeded' ? 'rgba(244, 67, 54, 0.05)' : tramite.proceso && tiempoStatus[tramite.id] === 'warning' ? 'rgba(255, 152, 0, 0.08)' : 'inherit',
+                      border: tramite.estado === 'completado' ? '2px solid #4CAF50' : tramite.estado === 'detenido' || tiempoStatus[tramite.id] === 'exceeded' ? '2px solid #EE2A24' : tramite.proceso && tiempoStatus[tramite.id] === 'warning' ? '2px solid #ff9800' : 'none',
+                      borderLeft: tramite.estado === 'completado' ? '4px solid #4CAF50' : tramite.estado === 'detenido' || tiempoStatus[tramite.id] === 'exceeded' ? '4px solid #EE2A24' : tramite.proceso && tiempoStatus[tramite.id] === 'warning' ? '4px solid #ff9800' : 'none',
+                      backgroundColor: tramite.estado === 'completado' ? 'rgba(76, 175, 80, 0.05)' : tramite.estado === 'detenido' || tiempoStatus[tramite.id] === 'exceeded' ? 'rgba(238, 42, 36, 0.06)' : tramite.proceso && tiempoStatus[tramite.id] === 'warning' ? 'rgba(255, 152, 0, 0.08)' : 'inherit',
                       '&:hover': {
                         transform: 'translateY(-4px)',
                         boxShadow: 6
@@ -1228,8 +1228,8 @@ const TramiteHistory: React.FC<TramiteHistoryProps> = ({ soloLectura = false }) 
                             borderRadius: 1,
                             border: '1px solid rgba(244, 67, 54, 0.3)'
                           }}>
-                            <Stop sx={{ color: '#c62828', fontSize: 20 }} />
-                            <Typography variant="caption" sx={{ fontWeight: 600, color: '#c62828' }}>
+                            <Stop sx={{ color: '#EE2A24', fontSize: 20 }} />
+                            <Typography variant="caption" sx={{ fontWeight: 600, color: '#EE2A24' }}>
                               TRÁMITE DETENIDO
                             </Typography>
                           </Box>
@@ -1262,8 +1262,8 @@ const TramiteHistory: React.FC<TramiteHistoryProps> = ({ soloLectura = false }) 
                             borderRadius: 1,
                             border: '1px solid rgba(244, 67, 54, 0.3)'
                           }}>
-                            <Stop sx={{ color: '#c62828', fontSize: 20 }} />
-                            <Typography variant="caption" sx={{ fontWeight: 600, color: '#c62828' }}>
+                            <Stop sx={{ color: '#EE2A24', fontSize: 20 }} />
+                            <Typography variant="caption" sx={{ fontWeight: 600, color: '#EE2A24' }}>
                               TIEMPO EXCEDIDO EN ÁREA
                             </Typography>
                           </Box>

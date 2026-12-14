@@ -82,7 +82,7 @@ const DashboardMap: React.FC<DashboardMapProps> = ({
         zoomControl={true}
         dragging={true}
         doubleClickZoom={true}
-        preferCanvas={markers.length > 20}
+        preferCanvas={false}
       >
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
@@ -98,8 +98,8 @@ const DashboardMap: React.FC<DashboardMapProps> = ({
               center={item.coords}
               radius={radius}
               pathOptions={{
-                fillColor: '#42A5F5',
-                color: '#1976D2',
+                fillColor: '#3A6CB5',
+                color: '#203C73',
                 weight: 2,
                 opacity: 0.9,
                 fillOpacity: 0.65,
@@ -116,13 +116,13 @@ const DashboardMap: React.FC<DashboardMapProps> = ({
               <Popup>
                 <div className="text-center min-w-[140px]">
                   <strong className="block text-gray-800 mb-1">{item.provincia}</strong>
-                  <span className="text-[#42A5F5] font-semibold">
+                  <span className="text-[#203C73] font-semibold">
                     {item.cantidad} {item.cantidad === 1 ? 'obra' : 'obras'}
                   </span>
                   {onProvinciaClick && (
                     <button
                       type="button"
-                      className="mt-2 block w-full py-1 px-2 text-xs bg-[#42A5F5] text-white rounded hover:bg-[#1976D2]"
+                      className="mt-2 block w-full py-1 px-2 text-xs bg-[#203C73] text-white rounded hover:bg-[#182F5C]"
                       onClick={() => onProvinciaClick(item.provincia)}
                     >
                       Ver en lista →

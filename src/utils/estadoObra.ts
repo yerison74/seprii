@@ -2,14 +2,14 @@
 export type EstadoObraColores = { bg: string; text: string };
 
 const COLORES_ESTADO_OBRA: Record<string, EstadoObraColores> = {
-  INAUGURADA: { bg: '#2196F3', text: '#FFFFFF' },
-  TERMINADA: { bg: '#4CAF50', text: '#FFFFFF' },
-  DETENIDA: { bg: '#FFC107', text: '#000000' },
-  'NO INICIADA': { bg: '#F44336', text: '#FFFFFF' },
-  ACTIVA: { bg: '#00BCD4', text: '#FFFFFF' },
-  PRELIMINARES: { bg: '#FF9800', text: '#FFFFFF' },
-  'INTERVENIDA MANTENIMIENTO': { bg: '#9C27B0', text: '#FFFFFF' },
-  'NO ESPECIFICADO': { bg: '#9E9E9E', text: '#FFFFFF' },
+  INAUGURADA: { bg: '#3D5A94', text: '#FFFFFF' },
+  TERMINADA: { bg: '#5B7BB3', text: '#FFFFFF' },
+  DETENIDA: { bg: '#EE2A24', text: '#FFFFFF' },
+  'NO INICIADA': { bg: '#8A9BB8', text: '#FFFFFF' },
+  ACTIVA: { bg: '#203C73', text: '#FFFFFF' },
+  PRELIMINARES: { bg: '#7A93C4', text: '#FFFFFF' },
+  'INTERVENIDA MANTENIMIENTO': { bg: '#1A335F', text: '#FFFFFF' },
+  'NO ESPECIFICADO': { bg: '#94A3B8', text: '#FFFFFF' },
 };
 
 export function getEstadoObraColores(estado: string): EstadoObraColores {

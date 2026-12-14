@@ -84,7 +84,7 @@ const ObraFormulario: React.FC<ObraFormularioProps> = ({
                   <div key={`${area.id}-${campo.key}`} className={colClass}>
                     <label className={CA_LABEL}>
                       {campo.label}
-                      {campo.required && <span className="text-red-500 ml-1">*</span>}
+                      {campo.required && <span className="text-[#EE2A24] ml-1">*</span>}
                     </label>
                     <textarea
                       value={value}
@@ -107,7 +107,7 @@ const ObraFormulario: React.FC<ObraFormularioProps> = ({
                   <div key={`${area.id}-${campo.key}`} className={colClass}>
                     <label className={CA_LABEL}>
                       {campo.label}
-                      <span className="text-red-500 ml-1">*</span>
+                      <span className="text-[#EE2A24] ml-1">*</span>
                     </label>
                     <select
                       value={value}
@@ -134,7 +134,7 @@ const ObraFormulario: React.FC<ObraFormularioProps> = ({
                 <div key={`${area.id}-${campo.key}`} className={colClass}>
                   <label className={CA_LABEL}>
                     {campo.label}
-                    {campo.required && <span className="text-red-500 ml-1">*</span>}
+                    {campo.required && <span className="text-[#EE2A24] ml-1">*</span>}
                   </label>
                   <input
                     type={inputType}

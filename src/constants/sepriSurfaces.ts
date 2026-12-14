@@ -36,4 +36,4 @@ export const SEPRI_BADGE =
 
 /** Input / select con elevación suave */
 export const SEPRI_FIELD_SHADOW =
-  'shadow-soft focus:shadow-[0_0_0_3px_rgba(66,165,245,0.12),0_2px_8px_-2px_rgba(15,23,42,0.06)]';
+  'shadow-soft focus:shadow-[0_0_0_3px_rgba(32,60,115,0.14),0_2px_8px_-2px_rgba(15,23,42,0.06)]';

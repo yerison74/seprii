@@ -1,17 +1,19 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import {
   Assignment,
-  TrendingUp,
   CheckCircle,
   PauseCircle,
   Insights,
   BuildCircle,
   PendingActions,
   LocationOn,
-  Public,
   Place,
+  PlayArrow,
+  HelpOutline,
+  BarChart,
 } from '@mui/icons-material';
 import { statsAPI, Obra } from '../services/api';
+import { COLORES_ESTADO_GRAFICO, colorEstadoGrafico } from '../constants/brandPalette';
 
 const DashboardMap = React.lazy(() => import('./DashboardMap'));
 
@@ -21,15 +23,7 @@ interface StatsDashboardProps {
   onProvinciaClick?: (provincia: string) => void;
 }
 
-const COLORS = {
-  'ACTIVA': '#4361EE',
-  'INAUGURADA': '#3A86FF',
-  'TERMINADA': '#22C55E',
-  'DETENIDA': '#FB8500',
-  'PRELIMINARES': '#8338EC',
-  'INTERVENIDA MANTENIMIENTO': '#FF006E',
-  'NO ESPECIFICADO': '#94A3B8'
-};
+const COLORS = COLORES_ESTADO_GRAFICO;
 
 const StatsDashboard: React.FC<StatsDashboardProps> = ({ refreshTrigger, onEstadoClick, onProvinciaClick }) => {
   const [stats, setStats] = useState<any>(null);
@@ -61,7 +55,7 @@ const StatsDashboard: React.FC<StatsDashboardProps> = ({ refreshTrigger, onEstad
   };
 
   const getEstadoColor = (estado: string) => {
-    return COLORS[estado.toUpperCase() as keyof typeof COLORS] || '#757575';
+    return colorEstadoGrafico(estado);
   };
 
   const normalizeEstado = (estado?: string | null) =>
@@ -69,22 +63,28 @@ const StatsDashboard: React.FC<StatsDashboardProps> = ({ refreshTrigger, onEstad
 
   const getEstadoIcon = (estado: string) => {
     const normalized = normalizeEstado(estado);
-    if (normalized.includes('TERMINADA') || normalized.includes('INAUGURADA')) {
-      return <CheckCircle sx={{ fontSize: 18 }} />;
+    if (normalized.includes('INAUGURADA')) {
+      return <CheckCircle sx={{ fontSize: 36, color: '#16A34A' }} />;
+    }
+    if (normalized.includes('TERMINADA')) {
+      return <CheckCircle sx={{ fontSize: 36 }} />;
     }
     if (normalized.includes('DETENIDA')) {
-      return <PauseCircle sx={{ fontSize: 18 }} />;
+      return <PauseCircle sx={{ fontSize: 36 }} />;
     }
     if (normalized.includes('PRELIMINAR') || normalized.includes('NO INICIADA')) {
-      return <PendingActions sx={{ fontSize: 18 }} />;
+      return <PendingActions sx={{ fontSize: 36 }} />;
     }
     if (normalized.includes('INTERVENIDA') || normalized.includes('MANTEN')) {
-      return <BuildCircle sx={{ fontSize: 18 }} />;
+      return <BuildCircle sx={{ fontSize: 36 }} />;
     }
     if (normalized.includes('ACTIVA')) {
-      return <TrendingUp sx={{ fontSize: 18 }} />;
+      return <PlayArrow sx={{ fontSize: 48 }} />;
     }
-    return <Insights sx={{ fontSize: 18 }} />;
+    if (normalized.includes('NO ESPECIFICADO')) {
+      return <HelpOutline sx={{ fontSize: 36 }} />;
+    }
+    return <Insights sx={{ fontSize: 36 }} />;
   };
 
   // Preparar datos para visualización de estados
@@ -126,87 +126,103 @@ const StatsDashboard: React.FC<StatsDashboardProps> = ({ refreshTrigger, onEstad
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[#42A5F5]"></div>
+        <div className="animate-spin rounded-full h-16 w-16 border-t-2 border-b-2 border-[#203C73]"></div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded mb-4">
+      <div className="bg-[#EE2A24]/10 border border-[#EE2A24]/20 text-[#EE2A24] px-4 py-3 rounded mb-4">
         {error}
       </div>
     );
   }
 
+  const acentoTarjeta = (estado: string) => {
+    const n = normalizeEstado(estado);
+    if (n.includes('DETENIDA')) return '#EE2A24';
+    if (n.includes('NO ESPECIFICADO')) return '#9AA3B2';
+    if (n.includes('ACTIVA')) return '#0850BF';
+    return '#203C73';
+  };
+
   return (
     <div className="p-0">
-      <div className="rounded-2xl bg-gradient-to-b from-slate-100/90 to-slate-50 p-4 sm:p-5 space-y-4 border border-slate-200 shadow-inner">
-        <div className="bg-white rounded-xl border border-slate-200 px-4 py-4 sm:px-5 shadow-sm">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-800">
-          Dashboard de Obras
+      <div className="space-y-4">
+        <div className="relative overflow-hidden rounded-2xl bg-[#203C73] px-5 py-5 sm:px-6 shadow-soft-lg">
+          <div className="pointer-events-none absolute left-5 right-5 bottom-0 h-1 rounded-full bg-[#EE2A24]" aria-hidden />
+          <h2 className="relative z-10 text-2xl sm:text-3xl font-bold text-white">
+            Dashboard de Obras
           </h2>
-          <p className="text-sm text-slate-500 mt-1">
-            Resumen general, distribución y seguimiento territorial de obras.
+          <p className="relative z-10 text-sm text-white/80 mt-1">
+            Resumen general, distribución y seguimiento de obras.
           </p>
         </div>
 
         {/* Estadísticas generales - Tarjetas */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
-          {/* Obras Totales */}
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 transition-all hover:shadow-md hover:-translate-y-0.5">
-            <div className="flex items-start justify-between">
+          <div className="relative overflow-hidden bg-white rounded-xl shadow-soft p-4 pl-5 transition-all hover:shadow-md">
+            <span className="absolute left-2 top-3 bottom-3 w-1 rounded-full bg-[#203C73]" aria-hidden />
+            <div className="flex items-center gap-3">
+              <span className="text-[#203C73] inline-flex items-center justify-center">
+                <Assignment sx={{ fontSize: 36 }} />
+              </span>
               <div>
-                <div className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">
+                <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide">
                   Obras Totales
                 </div>
-                <div className="text-3xl font-bold text-slate-800 leading-none">
+                <div className="text-3xl font-bold text-[#1C2434] leading-none mt-1">
                   {stats?.estadisticas?.totalObras || 0}
                 </div>
               </div>
-              <span className="h-9 w-9 rounded-lg bg-indigo-50 text-indigo-600 inline-flex items-center justify-center">
-                <Assignment sx={{ fontSize: 20 }} />
-              </span>
             </div>
           </div>
-          {topEstados.map((item: any, index: number) => (
+          {topEstados.map((item: any, index: number) => {
+            const acento = acentoTarjeta(item.estado);
+            return (
             <div
               key={`${item.estado}-${index}`}
               onClick={() => onEstadoClick && onEstadoClick(item.estado)}
-              className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 transition-all hover:shadow-md hover:-translate-y-0.5 cursor-pointer"
+              className="relative overflow-hidden bg-white rounded-xl shadow-soft p-4 pl-5 transition-all hover:shadow-md cursor-pointer"
             >
-              <div className="flex items-start justify-between">
+              <span
+                className="absolute left-2 top-3 bottom-3 w-1 rounded-full"
+                style={{ backgroundColor: acento }}
+                aria-hidden
+              />
+              <div className="flex items-center gap-3">
+                <span className="inline-flex items-center justify-center" style={{ color: acento }}>
+                  {getEstadoIcon(item.estado)}
+                </span>
                 <div>
-                  <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide mb-2 line-clamp-2">
+                  <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wide line-clamp-2">
                     {item.estado}
                   </div>
-                  <div className="text-3xl font-bold text-slate-800 leading-none">
+                  <div className="text-3xl font-bold text-[#1C2434] leading-none mt-1">
                     {item.cantidad}
                   </div>
                 </div>
-                <span
-                  className="h-9 w-9 rounded-lg inline-flex items-center justify-center"
-                  style={{ backgroundColor: `${item.color}22`, color: item.color }}
-                >
-                  {getEstadoIcon(item.estado)}
-                </span>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Mapa + Resumen lateral */}
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 lg:p-6 lg:col-span-3 transition-all hover:shadow-md">
-            <div className="flex items-center justify-between">
-              <h3 className="text-lg font-semibold text-slate-800">
-                Obras por provincia
-              </h3>
-              <Public className="text-[#42A5F5]" />
+          <div className="bg-white rounded-xl shadow-soft p-4 sm:p-5 lg:col-span-3">
+            <div className="flex items-start gap-2 mb-1">
+              <LocationOn className="text-[#203C73] mt-0.5" sx={{ fontSize: 22 }} />
+              <div>
+                <h3 className="text-lg font-semibold text-[#203C73]">
+                  Obras por provincia
+                </h3>
+                <p className="text-sm text-slate-500 mb-4 mt-0.5">
+                  Haz clic en un punto para ver más detalles (filtrado de obras).
+                </p>
+              </div>
             </div>
-            <p className="text-sm text-slate-500 mb-4 mt-1">
-              Haz clic en un punto para abrir la lista filtrada de obras.
-            </p>
             <Suspense
               fallback={
                 <div
@@ -225,13 +241,18 @@ const StatsDashboard: React.FC<StatsDashboardProps> = ({ refreshTrigger, onEstad
             </Suspense>
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 lg:p-6 lg:col-span-2 transition-all hover:shadow-md">
-            <h3 className="text-lg font-semibold text-slate-800 mb-1">
-              Distribución por estado
-            </h3>
-            <p className="text-sm text-slate-500 mb-4">
-              Proporción general del total de obras.
-            </p>
+          <div className="bg-white rounded-xl shadow-soft p-4 sm:p-5 lg:col-span-2">
+            <div className="flex items-start gap-2 mb-1">
+              <BarChart className="text-[#203C73] mt-0.5" sx={{ fontSize: 22 }} />
+              <div>
+                <h3 className="text-lg font-semibold text-[#203C73]">
+                  Distribución por estado
+                </h3>
+                <p className="text-sm text-slate-500 mb-4 mt-0.5">
+                  Proporción general del total de obras.
+                </p>
+              </div>
+            </div>
             {estadoData.length > 0 && pieBackground ? (
               <div className="flex flex-col items-center">
                 <div className="relative w-36 h-36 sm:w-44 sm:h-44 lg:w-48 lg:h-48">
@@ -247,21 +268,21 @@ const StatsDashboard: React.FC<StatsDashboardProps> = ({ refreshTrigger, onEstad
                     </div>
                   </div>
                 </div>
-                <div className="mt-4 w-full space-y-2 max-h-[180px] overflow-y-auto pr-1">
+                <div className="mt-4 w-full space-y-1 max-h-[180px] overflow-y-auto pr-1">
                   {estadoData.map((item: any, index: number) => {
                     const porcentaje = totalEstados > 0 ? (item.cantidad / totalEstados) * 100 : 0;
                     return (
                       <button
                         key={`${item.estado}-${index}`}
                         onClick={() => onEstadoClick && onEstadoClick(item.estado)}
-                        className="group w-full flex items-center gap-2 text-sm rounded-xl border border-slate-200 bg-white hover:border-blue-300 hover:bg-gradient-to-r hover:from-blue-50 hover:to-indigo-50 px-3 py-2 transition-all duration-200 hover:shadow-sm"
+                        className="w-full flex items-center gap-2 text-sm bg-transparent border-0 px-1 py-1.5 hover:bg-primary-light/60 rounded-lg transition-colors cursor-pointer"
                       >
                         <span
-                          className="w-3 h-3 rounded-full flex-shrink-0 ring-2 ring-white"
+                          className="w-2.5 h-2.5 rounded-full flex-shrink-0"
                           style={{ backgroundColor: item.color }}
                         />
-                        <span className="flex-1 truncate text-slate-700 text-left">{item.estado}</span>
-                        <span className="text-slate-500 font-semibold text-xs px-2 py-0.5 rounded-full bg-slate-100 group-hover:bg-white">
+                        <span className="flex-1 truncate text-slate-700 text-left uppercase text-xs font-medium tracking-wide">{item.estado}</span>
+                        <span className="text-slate-600 font-semibold text-xs tabular-nums">
                           {porcentaje.toFixed(1)}%
                         </span>
                       </button>
@@ -280,8 +301,10 @@ const StatsDashboard: React.FC<StatsDashboardProps> = ({ refreshTrigger, onEstad
         {/* Gráficos */}
         <div className="grid grid-cols-1 gap-4">
           {/* Gráfico de Barras - Distribución por Estado */}
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 lg:p-6 transition-all hover:shadow-md">
-            <h3 className="text-lg font-semibold mb-4 text-slate-800">
+          <div className="bg-white rounded-xl shadow-soft p-4 sm:p-5 lg:p-6">
+            <h3 className="text-lg font-semibold mb-4 text-[#203C73] flex items-center gap-2">
+              <span className="w-1 h-5 rounded-full bg-[#EE2A24]" aria-hidden />
+              <BarChart sx={{ fontSize: 20 }} />
               Distribución por Estado
             </h3>
             {estadoData.length > 0 ? (
@@ -338,9 +361,9 @@ const StatsDashboard: React.FC<StatsDashboardProps> = ({ refreshTrigger, onEstad
 
         {/* Obras por provincia y por municipio */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 lg:p-6 transition-all hover:shadow-md">
-            <h3 className="text-lg font-semibold mb-4 flex items-center text-slate-800">
-            <Place className="text-slate-400 mr-2" />
+          <div className="bg-white rounded-xl shadow-soft p-4 sm:p-5 lg:p-6">
+            <h3 className="text-lg font-semibold mb-4 flex items-center text-[#203C73]">
+            <Place className="text-[#203C73] mr-2" />
             Obras por provincia
             </h3>
             {obrasPorProvincia.length > 0 ? (
@@ -372,9 +395,9 @@ const StatsDashboard: React.FC<StatsDashboardProps> = ({ refreshTrigger, onEstad
               </div>
             )}
           </div>
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 lg:p-6 transition-all hover:shadow-md">
-            <h3 className="text-lg font-semibold mb-4 flex items-center text-slate-800">
-              <LocationOn className="text-slate-400 mr-2" />
+          <div className="bg-white rounded-xl shadow-soft p-4 sm:p-5 lg:p-6">
+            <h3 className="text-lg font-semibold mb-4 flex items-center text-[#203C73]">
+              <LocationOn className="text-[#203C73] mr-2" />
               Obras por municipio (top 15)
             </h3>
             {obrasPorMunicipio.length > 0 ? (
@@ -407,16 +430,16 @@ const StatsDashboard: React.FC<StatsDashboardProps> = ({ refreshTrigger, onEstad
         </div>
 
         {/* Obras próximas a inaugurar */}
-        <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 lg:p-6 transition-all hover:shadow-md">
+        <div className="bg-white rounded-xl shadow-soft p-4 sm:p-5 lg:p-6">
           <div className="flex items-center mb-4">
-            <LocationOn className="text-[#42A5F5] mr-2" />
-            <h3 className="text-lg font-semibold text-slate-800">
+            <LocationOn className="text-[#203C73] mr-2" />
+            <h3 className="text-lg font-semibold text-[#203C73]">
               Obras Próximas a Inaugurar (este mes)
             </h3>
           </div>
 
           {proximasInaugurar.length === 0 ? (
-            <div className="bg-blue-50 border border-blue-200 text-blue-800 px-4 py-3 rounded-xl">
+            <div className="bg-primary-light border border-primary-soft text-[#203C73] px-4 py-3 rounded-xl">
               No hay obras próximas a inaugurar este mes
             </div>
           ) : (

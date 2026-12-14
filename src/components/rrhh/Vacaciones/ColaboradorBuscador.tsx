@@ -164,7 +164,7 @@ const ColaboradorBuscador: React.FC<ColaboradorBuscadorProps> = ({
                       className={[
                         'w-full text-left px-3 py-2.5 border-0 bg-transparent transition-colors',
                         activo
-                          ? 'bg-primary-light/50 text-[#1565C0]'
+                          ? 'bg-primary-light/50 text-[#203C73]'
                           : 'text-stone-700 hover:bg-warm-50',
                       ].join(' ')}
                       onMouseDown={(e) => e.preventDefault()}

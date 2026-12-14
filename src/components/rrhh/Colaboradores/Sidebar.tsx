@@ -51,7 +51,7 @@ const Sidebar: React.FC<SidebarProps> = ({ selected, onSelect, counts }) => {
                 activo ? SEPRI_LIST_ITEM_ACTIVE : '',
               ].join(' ')}
             >
-              <span className={activo ? 'text-[#1E88E5]' : 'text-stone-400'}>{item.icon}</span>
+              <span className={activo ? 'text-[#203C73]' : 'text-stone-400'}>{item.icon}</span>
               <span
                 className={[
                   'flex-1 text-sm',

@@ -42,11 +42,11 @@ const Tabs: React.FC<TabsProps> = ({ activeTab, onChange, visibleTabs }) => {
                 'inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium whitespace-nowrap',
                 'border-0 outline-none transition-colors duration-150',
                 activo
-                  ? 'bg-primary-light/50 text-[#1E88E5] shadow-soft'
+                  ? 'bg-primary-light/50 text-[#203C73] shadow-soft'
                   : 'bg-transparent text-stone-500 hover:bg-warm-50 hover:text-stone-700',
               ].join(' ')}
             >
-              <span className={activo ? 'text-[#1E88E5]' : 'text-stone-400'}>{tab.icon}</span>
+              <span className={activo ? 'text-[#203C73]' : 'text-stone-400'}>{tab.icon}</span>
               {tab.label}
             </button>
           );

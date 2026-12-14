@@ -62,7 +62,7 @@ const SeccionColapsable: React.FC<SeccionColapsableProps> = ({
             className={`${SEPRI_ACCORDION_BTN} group`}
             aria-expanded={abierto}
           >
-            <span className="text-sm font-semibold text-stone-700 tracking-tight truncate group-hover:text-stone-900">
+            <span className="text-sm font-semibold text-[#203C73] tracking-tight truncate group-hover:text-[#182F5C]">
               {titulo}
             </span>
             {badge}
@@ -72,7 +72,7 @@ const SeccionColapsable: React.FC<SeccionColapsableProps> = ({
           </button>
         ) : (
           <div className="flex-1 flex items-center gap-2 min-w-0">
-            <span className="text-sm font-semibold text-stone-700 tracking-tight truncate">{titulo}</span>
+            <span className="text-sm font-semibold text-[#203C73] tracking-tight truncate">{titulo}</span>
             {badge}
           </div>
         )}

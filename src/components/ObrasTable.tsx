@@ -216,7 +216,7 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
   if (loading && obras.length === 0) {
     return (
       <div className="flex justify-center items-center min-h-[200px]">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#42A5F5]"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#203C73]"></div>
       </div>
     );
   }
@@ -229,7 +229,7 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
   return (
     <div className="p-0">
       {!ocultarTitulo && (
-        <h2 className="text-2xl sm:text-3xl font-semibold mb-4 sm:mb-6 text-[#42A5F5] px-4 sm:px-6">
+        <h2 className="text-2xl sm:text-3xl font-semibold mb-4 sm:mb-6 text-[#203C73] px-4 sm:px-6">
           Gestión de Obras
         </h2>
       )}
@@ -260,7 +260,7 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
               placeholder="Buscar por ID, contrato, código, responsable, provincia o nombre..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-xl bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-[#42A5F5] focus:border-transparent"
+              className="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-xl bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-[#203C73] focus:border-transparent"
             />
           </div>
 
@@ -269,7 +269,7 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
             <select
               value={estadoFilter}
               onChange={(e) => setEstadoFilter(e.target.value)}
-              className="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-xl bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-[#42A5F5] focus:border-transparent"
+              className="w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-xl bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-[#203C73] focus:border-transparent"
             >
               <option value="">Todos los estados</option>
               {estados.map((estado) => (
@@ -289,7 +289,7 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded mb-4">
+        <div className="bg-[#EE2A24]/10 border border-[#EE2A24]/20 text-[#EE2A24] px-4 py-3 rounded mb-4">
           {error}
         </div>
       )}
@@ -314,7 +314,7 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
               <div
                 key={obra.id}
                 onClick={() => handleViewDetails(obra)}
-                className="bg-white rounded-lg shadow-md hover:shadow-lg transition-all cursor-pointer border border-gray-200 hover:border-[#42A5F5] p-4 sm:p-5"
+                className="bg-white rounded-lg shadow-md hover:shadow-lg transition-all cursor-pointer border border-gray-200 hover:border-[#203C73] p-4 sm:p-5"
               >
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                   {/* Información principal */}
@@ -326,7 +326,7 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
                         </h3>
                         <div className="flex flex-wrap items-center gap-2 text-sm text-gray-600">
                           {(obra.id_obra || obra.id) && (
-                            <span className="font-mono font-medium text-[#42A5F5] font-semibold">
+                            <span className="font-mono font-medium text-[#203C73] font-semibold">
                               {obra.id_obra || obra.id}
                             </span>
                           )}
@@ -425,7 +425,7 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
       {loading && obras.length === 0 && (
         <div className="bg-white rounded-lg shadow-lg p-8 text-center mx-4 sm:mx-6">
           <div className="flex justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#42A5F5]"></div>
+            <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-[#203C73]"></div>
           </div>
         </div>
       )}
@@ -437,7 +437,7 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
           <select
             value={rowsPerPage}
             onChange={handleChangeRowsPerPage}
-            className="px-3 py-2 border border-slate-300 rounded-xl bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-[#42A5F5]"
+            className="px-3 py-2 border border-slate-300 rounded-xl bg-slate-50/50 focus:outline-none focus:ring-2 focus:ring-[#203C73]"
           >
             <option value={5}>5</option>
             <option value={10}>10</option>
@@ -516,7 +516,7 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
                 {selectedObra.id_obra && (
                   <div>
                     <div className="text-xs text-gray-500 mb-1">ID de Obra</div>
-                    <div className="text-base font-semibold text-[#42A5F5] font-mono">{selectedObra.id_obra}</div>
+                    <div className="text-base font-semibold text-[#203C73] font-mono">{selectedObra.id_obra}</div>
                   </div>
                 )}
                 <div>
@@ -639,8 +639,8 @@ const ObrasTable: React.FC<ObrasTableProps> = ({
               )}
 
               {selectedObra.observacion_financiero && (
-                <div className="mb-4 p-4 bg-blue-50 rounded-lg border border-blue-200">
-                  <div className="text-sm font-semibold mb-2 text-blue-800">Observación Financiera</div>
+                <div className="mb-4 p-4 bg-primary-light rounded-lg border border-primary-soft">
+                  <div className="text-sm font-semibold mb-2 text-[#203C73]">Observación Financiera</div>
                   <div className="text-sm text-gray-700">{selectedObra.observacion_financiero}</div>
                 </div>
               )}

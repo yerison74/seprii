@@ -124,7 +124,7 @@ const MatrizGeneralTable: React.FC<MatrizGeneralTableProps> = ({
       </div>
 
       {error && (
-        <div className={`${SEPRI_INSET} mb-4 px-4 py-3 text-sm text-red-700`}>{error}</div>
+        <div className={`${SEPRI_INSET} mb-4 px-4 py-3 text-sm text-[#EE2A24]`}>{error}</div>
       )}
 
       {filas.length === 0 && !loading ? (
